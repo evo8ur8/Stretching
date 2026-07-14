@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pre-Sleep Stretch</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #080c10;
+    --surface: #0e1419;
+    --surface2: #141c24;
+    --border: #1e2a36;
+    --moon: #c8d8e8;
+    --gold: #c9a96e;
+    --soft: #8a9bb0;
+    --text: #dde6f0;
+    --muted: #4a5a6a;
+    --breath-in: #6b9fce;
+    --breath-out: #8bb8a8;
+    --active: #c9a96e;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── RESPONSIVE WRAPPER ── */
+  .wrap { max-width: 100%; margin: 0 auto; }
+  @media(min-width: 600px) {
+    .wrap { max-width: 480px; margin: 24px auto; border: 1px solid var(--border); border-radius: 24px; overflow: hidden; box-shadow: 0 12px 60px rgba(0,0,0,.7); }
+  }
+  @media(min-width: 960px) {
+    body { display: flex; justify-content: center; align-items: flex-start; gap: 32px; padding: 32px 40px; }
+    .wrap { flex-shrink: 0; width: 480px; margin: 0; }
+    .desktop-info { display: block !important; width: 260px; padding-top: 8px; }
+  }
+  .desktop-info { display: none; }
+
+  /* ── HEADER ── */
+  .hdr {
+    padding: 22px 24px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 50;
+  }
+  .hdr-left { display: flex; flex-direction: column; }
+  .hdr-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--moon);
+  }
+  .hdr-sub { font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-top: 2px; }
+  .moon-icon { font-size: 26px; opacity: .85; }
+
+  /* ── DAY SELECTOR ── */
+  .day-select-wrap {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-select-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+  .day-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .day-pills::-webkit-scrollbar { display: none; }
+  .day-pill {
+    flex-shrink: 0;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--soft);
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .day-pill.active {
+    background: var(--gold);
+    color: #0a0c0e;
+    border-color: var(--gold);
+    font-weight: 600;
+  }
+  .day-pill.done { border-color: var(--breath-out); color: var(--breath-out); }
+
+  /* ── INTRO CARD ── */
+  .intro-card {
+    margin: 20px 24px 0;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .intro-row { display: flex; align-items: center; gap: 12px; }
+  .intro-icon { font-size: 28px; flex-shrink: 0; }
+  .intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--moon);
+    font-style: italic;
+  }
+  .intro-focus { font-size: 11px; color: var(--gold); margin-top: 3px; letter-spacing: .5px; font-weight: 500; }
+  .intro-tip {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--soft);
+    line-height: 1.7;
+    font-weight: 300;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .intro-tip strong { color: var(--moon); font-weight: 500; }
+
+  /* ── PROGRESS BAR ── */
+  .prog-wrap {
+    margin: 18px 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .prog-track {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width .5s ease;
+  }
+  .prog-label { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  /* ── STRETCH LIST ── */
+  .stretch-list {
+    padding: 16px 24px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* ── STRETCH CARD ── */
+  .stretch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .stretch-card.active-card { border-color: var(--gold); }
+  .stretch-card.done-card { border-color: rgba(139,184,168,.3); opacity: .75; }
+
+  .stretch-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+  .stretch-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all .2s;
+  }
+  .stretch-card.done-card .stretch-num {
+    background: var(--breath-out);
+    border-color: var(--breath-out);
+    color: #080c10;
+  }
+  .stretch-card.done-card .stretch-num::after { content: '✓'; }
+  .stretch-card.done-card .stretch-num span { display: none; }
+  .stretch-info { flex: 1; min-width: 0; }
+  .stretch-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--moon);
+  }
+  .stretch-card.done-card .stretch-name { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(139,184,168,.4); }
+  .stretch-meta { font-size: 11px; color: var(--soft); margin-top: 2px; font-weight: 300; }
+  .stretch-target {
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .stretch-chevron {
+    color: var(--muted);
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: transform .2s;
+  }
+  .stretch-card.expanded .stretch-chevron { transform: rotate(180deg); }
+
+  /* ── STRETCH PANEL ── */
+  .stretch-panel {
+    display: none;
+    padding: 0 16px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .stretch-card.expanded .stretch-panel { display: block; }
+  .stretch-how {
+    font-size: 13px;
+    color: var(--soft);
+    line-height: 1.75;
+    padding: 12px 0 10px;
+    font-weight: 300;
+  }
+  .stretch-how strong { color: var(--moon); font-weight: 500; }
+
+  /* ── BREATH GUIDE ── */
+  .breath-guide {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--breath-in);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .breath-guide span { color: var(--breath-out); }
+
+  /* ── TIMER ── */
+  .timer-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .timer-btn {
+    flex: 1;
+    padding: 11px;
+    border-radius: 10px;
+    background: var(--gold);
+    color: #080c10;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    letter-spacing: .3px;
+    transition: opacity .15s;
+  }
+  .timer-btn:active { opacity: .8; }
+  .timer-btn.running { background: var(--breath-out); }
+  .timer-btn.done-btn { background: var(--surface2); color: var(--breath-out); border: 1px solid var(--breath-out); cursor: default; }
+  .timer-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--moon);
+    min-width: 54px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  .timer-display.running { color: var(--gold); }
+  .timer-display.finished { color: var(--breath-out); }
+
+  /* ── TIMER RING ── */
+  .timer-ring-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .timer-ring-svg { transform: rotate(-90deg); }
+  .timer-ring-bg { fill: none; stroke: var(--border); stroke-width: 3; }
+  .timer-ring-fg { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset .9s linear; }
+  .timer-ring-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--soft);
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  /* ── BREATH ANIMATOR ── */
+  .breath-anim {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0 4px;
+  }
+  .breath-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107,159,206,.25), rgba(107,159,206,.05));
+    border: 1.5px solid rgba(107,159,206,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--breath-in);
+    letter-spacing: .5px;
+    transition: transform 4s ease-in-out, border-color .5s, background .5s;
+  }
+  .breath-circle.inhale {
+    transform: scale(1.4);
+    border-color: rgba(107,159,206,.6);
+    background: radial-gradient(circle, rgba(107,159,206,.35), rgba(107,159,206,.08));
+  }
+  .breath-circle.exhale {
+    transform: scale(1);
+    border-color: rgba(139,184,168,.4);
+    background: radial-gradient(circle, rgba(139,184,168,.2), rgba(139,184,168,.04));
+  }
+  .breath-phase-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    height: 14px;
+  }
+
+  /* ── MARK DONE BTN ── */
+  .mark-done-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--soft);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .mark-done-btn:hover { border-color: var(--breath-out); color: var(--breath-out); }
+
+  /* ── COMPLETE SCREEN ── */
+  .complete-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 32px;
+    text-align: center;
+    min-height: 50vh;
+  }
+  .complete-screen.show { display: flex; }
+  .complete-moon { font-size: 56px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .complete-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--moon);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .complete-sub { font-size: 14px; color: var(--soft); line-height: 1.7; font-weight: 300; max-width: 280px; }
+  .complete-tip {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--soft);
+    line-height: 1.7;
+    max-width: 320px;
+    font-weight: 300;
+  }
+  .complete-tip strong { color: var(--gold); font-weight: 500; }
+  .reset-btn {
+    margin-top: 20px;
+    padding: 11px 24px;
+    border-radius: 20px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .reset-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── BOTTOM BAR ── */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    padding: 12px 24px 24px;
+    background: linear-gradient(to top, var(--bg) 60%, transparent);
+    display: flex;
+    gap: 10px;
+  }
+  @media(min-width:600px){ .bottom-bar { max-width: 480px; } }
+  .btn-primary {
+    flex: 1;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--gold);
+    color: #080c10;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    letter-spacing: .3px;
+    transition: opacity .15s;
+  }
+  .btn-primary:active { opacity: .85; }
+  .btn-secondary {
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--soft);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .15s;
+  }
+
+  /* ── DESKTOP SIDEBAR ── */
+  .desktop-info {
+    width: 260px;
+  }
+  .dsi-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--moon);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .dsi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--soft);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .dsi-card-title {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+  .dsi-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .dsi-item:last-child { margin-bottom: 0; }
+  .dsi-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 6px; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 12px;
+    color: var(--text);
+    opacity: 0;
+    pointer-events: none;
+    transition: all .25s;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- DESKTOP SIDEBAR -->
+<div class="desktop-info">
+  <div class="dsi-title">Pre-Sleep Stretch</div>
+  <div class="dsi-card">
+    <div class="dsi-card-title">How it works</div>
+    <div class="dsi-item"><div class="dsi-dot"></div><div>Pick the day that matches what you trained</div></div>
+    <div class="dsi-item"><div class="dsi-dot"></div><div>Work through each stretch in order</div></div>
+    <div class="dsi-item"><div class="dsi-dot"></div><div>Use the timer — don't rush the holds</div></div>
+    <div class="dsi-item"><div class="dsi-dot"></div><div>Follow the breath guide on each card</div></div>
+    <div class="dsi-item"><div class="dsi-dot"></div><div>Total routine: 12–18 minutes</div></div>
+  </div>
+  <div class="dsi-card">
+    <div class="dsi-card-title">Why this works</div>
+    <div style="font-size:12px;color:var(--soft);line-height:1.8;font-weight:300">
+      Slow static stretching activates your parasympathetic nervous system — the rest and digest state. Studies show it reduces perceived muscle tightness, lowers anxiety and tension, and can reduce time to fall asleep. The key is <strong style="color:var(--moon);font-weight:500">slow breathing</strong> paired with each hold.
+    </div>
+  </div>
+  <div class="dsi-card">
+    <div class="dsi-card-title">Breathing pattern</div>
+    <div class="dsi-item"><div class="dsi-dot" style="background:var(--breath-in)"></div><div style="color:var(--breath-in)">Inhale 4 seconds — through your nose</div></div>
+    <div class="dsi-item"><div class="dsi-dot" style="background:var(--muted)"></div><div>Hold 2 seconds</div></div>
+    <div class="dsi-item"><div class="dsi-dot" style="background:var(--breath-out)"></div><div style="color:var(--breath-out)">Exhale 6 seconds — through your mouth</div></div>
+    <div class="dsi-item"><div class="dsi-dot"></div><div>Repeat for the full hold duration</div></div>
+  </div>
+</div>
+
+<!-- APP CARD -->
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="hdr-title">Pre-Sleep Stretch</div>
+      <div class="hdr-sub">Choose tonight's routine below</div>
+    </div>
+    <div class="moon-icon">🌙</div>
+  </div>
+
+  <div class="day-select-wrap">
+    <div class="day-select-label">What did you train today?</div>
+    <div class="day-pills" id="day-pills"></div>
+  </div>
+
+  <div id="main"></div>
+
+  <div class="bottom-bar" id="bottom-bar" style="display:none">
+    <button class="btn-secondary" id="btn-prev">← Prev</button>
+    <button class="btn-primary" id="btn-next">Next Stretch →</button>
+  </div>
+
+</div><!-- end .wrap -->
+
+<script>
+// ─── STRETCH DATA ─────────────────────────────────────────────────────
+// Each day maps to the muscles trained and a curated sequence of
+// static stretches: 30–60s holds, parasympathetic-activating, safe for
+// bedtime (no ballistic, no intense hip-flexor loading that raises HR).
+
+const DAYS = [
+  {
+    id: 'lower',
+    label: 'Lower Body',
+    emoji: '🍑',
+    subtitle: 'Glutes + Quads + Hamstrings + Calves',
+    tip: 'Your glutes and hamstrings tighten significantly after heavy hinging and thrusting. These stretches target the full posterior chain and hip complex — key areas that drive sleep discomfort when left tight.',
+    stretches: [
+      {
+        name: 'Lying Glute Figure-Four',
+        target: 'Glutes · Piriformis · Hip Rotators',
+        duration: 60,
+        how: 'Lie on your back, knees bent, feet flat. Cross your right ankle over your left knee, forming a figure-4. <strong>Gently pull your left thigh toward your chest</strong> until you feel a deep stretch in your right glute. Hold without forcing. Switch sides after the timer.',
+        breath: 'Inhale 4s through your nose · Hold 2s · Exhale 6s and let your hip sink deeper',
+        sides: true
+      },
+      {
+        name: 'Supine Hamstring Stretch',
+        target: 'Hamstrings · Lower Back',
+        duration: 45,
+        how: 'Lie on your back. Lift one leg and hold behind the thigh or calf (or loop a band around your foot). <strong>Keep your leg as straight as comfort allows</strong> and gently draw it toward your face. Your lower back stays flat on the floor. Hold, then switch sides.',
+        breath: 'Inhale 4s · Hold 2s · Exhale 6s — on each exhale, feel the hamstring release very slightly',
+        sides: true
+      },
+      {
+        name: 'Kneeling Hip Flexor Stretch',
+        target: 'Hip Flexors · Quad · Psoas',
+        duration: 45,
+        how: 'Kneel on your right knee, left foot in front. Gently shift your hips forward until you feel a stretch at the front of your right hip. <strong>Keep your torso upright</strong>, don\'t lean forward. Tuck your pelvis slightly under to deepen the stretch. Hold, switch sides.',
+        breath: 'Inhale 4s · Exhale 6s and tuck your pelvis slightly more on each breath out',
+        sides: true
+      },
+      {
+        name: 'Seated Forward Fold',
+        target: 'Hamstrings · Calves · Lower Back',
+        duration: 45,
+        how: 'Sit on the floor, legs straight out in front of you. Hinge forward from your hips — <strong>not your lower back</strong> — reaching your hands toward your feet. Let gravity do the work. Do not bounce. Relax your neck and let your head hang.',
+        breath: 'Inhale 4s to lengthen your spine · Exhale 6s and fold 2–3mm deeper',
+        sides: false
+      },
+      {
+        name: 'Lying Quad Stretch',
+        target: 'Quadriceps · Hip Flexor',
+        duration: 40,
+        how: 'Lie on your side, bottom arm extended under your head. Bend your top knee and hold your foot or ankle behind you, pulling it gently toward your glutes. <strong>Keep your knees stacked</strong> and don\'t arch your back. Switch sides.',
+        breath: 'Inhale 4s · Hold 2s · Exhale 6s — soften the quad on each exhale',
+        sides: true
+      },
+      {
+        name: 'Supine Spinal Twist',
+        target: 'Lower Back · Outer Hip · IT Band',
+        duration: 40,
+        how: 'Lie on your back, arms out to the sides. Draw your right knee to your chest, then guide it across your body to the left, keeping both shoulders flat on the floor. <strong>Let gravity pull the knee down</strong> — do not force it. Turn your head to the right. Switch sides.',
+        breath: 'Inhale 4s · On every exhale, let your knee drop a fraction more toward the floor',
+        sides: true
+      },
+      {
+        name: 'Calf Stretch at Wall',
+        target: 'Gastrocnemius · Soleus · Achilles',
+        duration: 40,
+        how: 'Stand facing a wall, hands on it for support. Step one foot back, heel flat on the floor, knee straight. <strong>Lean gently forward</strong> until you feel a stretch through your calf. For the soleus, slightly bend the back knee. Hold, switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — on each exhale press your heel a little more firmly into the floor',
+        sides: true
+      },
+      {
+        name: 'Child\'s Pose',
+        target: 'Lower Back · Glutes · Hip Flexors',
+        duration: 60,
+        how: 'Kneel and sit your hips back toward your heels. Walk your hands forward and rest your forehead on the floor or a pillow. <strong>Let your whole body relax completely.</strong> Arms can extend forward or rest alongside your body — whichever feels more calming. This is your final rest pose.',
+        breath: 'Let your breathing slow naturally — no counting. Focus on each exhale lengthening',
+        sides: false
+      }
+    ]
+  },
+  {
+    id: 'push',
+    label: 'Push Day',
+    emoji: '💪',
+    subtitle: 'Chest · Shoulders · Triceps',
+    tip: 'Pressing movements tighten the chest, anterior shoulders, and triceps — and because so many people carry chronic tension in the chest and neck, tonight\'s stretches specifically open the front of your body to promote deeper breathing and better sleep posture.',
+    stretches: [
+      {
+        name: 'Doorway Chest Opener',
+        target: 'Chest · Anterior Shoulder · Pec Minor',
+        duration: 45,
+        how: 'Stand in a doorway, both forearms on the frame at shoulder height, elbows bent at 90°. <strong>Gently step one foot through the doorway</strong> and shift your weight forward until you feel a stretch across your chest and front shoulders. Keep your chin tucked — don\'t let your head jut forward.',
+        breath: 'Inhale 4s and feel your chest expand against the stretch · Exhale 6s and let your chest open more',
+        sides: false
+      },
+      {
+        name: 'Lying Chest Stretch',
+        target: 'Chest · Front Shoulder',
+        duration: 45,
+        how: 'Lie face down on the floor. Extend your right arm out to the side at shoulder level, palm down. <strong>Gently roll onto your right side</strong> using your left hand until you feel a stretch across the right side of your chest. Keep your right arm flat. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — on each exhale feel the chest spread wider',
+        sides: true
+      },
+      {
+        name: 'Overhead Triceps Stretch',
+        target: 'Triceps · Lat · Shoulder',
+        duration: 40,
+        how: 'Sit or stand. Raise your right arm overhead, bend at the elbow so your hand drops behind your head. Use your left hand to gently press your right elbow back and down. <strong>Keep your torso upright</strong>, don\'t let your ribs flare. Switch sides.',
+        breath: 'Inhale 4s to lengthen · Exhale 6s — gently press the elbow a fraction deeper',
+        sides: true
+      },
+      {
+        name: 'Cross-Body Shoulder Stretch',
+        target: 'Rear Deltoid · Shoulder Capsule',
+        duration: 40,
+        how: 'Bring your right arm across your body at shoulder height. Use your left hand or forearm to press it gently into your chest. <strong>Keep your shoulder down</strong> — don\'t let it rise toward your ear. You should feel it at the back and outer part of your shoulder. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — soften the shoulder on each exhale',
+        sides: true
+      },
+      {
+        name: 'Neck Side Stretch',
+        target: 'Neck · Upper Trap · Scalenes',
+        duration: 35,
+        how: 'Sit upright. Drop your right ear toward your right shoulder — <strong>no forcing</strong>, just gravity and the weight of your head. Place your right hand lightly on top of your head for a gentle addition. You\'ll feel this running from your left ear to the top of your left shoulder. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — on each exhale your neck relaxes a little more',
+        sides: true
+      },
+      {
+        name: 'Thread-the-Needle',
+        target: 'Upper Back · Rear Shoulder · Thoracic Spine',
+        duration: 45,
+        how: 'On all fours, slide your right arm along the floor under your left arm until your right shoulder and cheek rest on the floor. <strong>Let your body rotate gently</strong> into the stretch. Your left hand can press lightly into the floor for support. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — feel tension leaving your upper back on every exhale',
+        sides: true
+      },
+      {
+        name: 'Supported Fish Pose',
+        target: 'Chest · Throat · Anterior Shoulder',
+        duration: 50,
+        how: 'Sit in front of your bench (or rolled towel). Slowly lower your upper back onto the edge of the bench so it supports your mid-to-upper back and your head tilts back gently. <strong>Let your chest open and arms drop to the sides.</strong> This is a passive, gravity-assisted chest opener — very calming.',
+        breath: 'Breathe naturally and slowly — no counting. Focus on the sensation of your chest rising with each inhale',
+        sides: false
+      },
+      {
+        name: 'Child\'s Pose',
+        target: 'Lower Back · Shoulders · Hip Flexors',
+        duration: 60,
+        how: 'Kneel and sit your hips back toward your heels. Walk your hands forward and rest your forehead on the floor or a pillow. <strong>Arms extended, let everything release.</strong> This is your final rest pose — stay as long as it feels good.',
+        breath: 'No counting. Let your breathing slow on its own. This is the finish line.',
+        sides: false
+      }
+    ]
+  },
+  {
+    id: 'recovery',
+    label: 'Recovery Day',
+    emoji: '🌿',
+    subtitle: 'Full Body · Gentle Reset',
+    tip: 'On recovery days your body is doing active repair work. Tonight\'s routine is the gentlest of the week — full-body mobility, light spinal work, and a focus on calming the nervous system rather than targeting specific soreness.',
+    stretches: [
+      {
+        name: 'Knees-to-Chest Rock',
+        target: 'Lower Back · Glutes · Sacrum',
+        duration: 40,
+        how: 'Lie on your back and draw both knees to your chest. Wrap your arms around your shins. <strong>Gently rock side to side</strong> for a slow massage of your lower back, then hold both knees in for the last 20 seconds.',
+        breath: 'Let your breathing be slow and natural. No pattern needed — just relaxed.',
+        sides: false
+      },
+      {
+        name: 'Supine Spinal Twist',
+        target: 'Thoracic Spine · Lower Back · Outer Hip',
+        duration: 40,
+        how: 'Lie on your back. Draw your right knee to your chest and guide it across your body to the left, arms out to the sides. <strong>Keep both shoulders flat.</strong> Look right if comfortable. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — let your spine unwind on each exhale',
+        sides: true
+      },
+      {
+        name: 'Seated Hip Circle Stretch',
+        target: 'Hips · Glutes · Hip Capsule',
+        duration: 40,
+        how: 'Sit on the floor in a comfortable cross-legged position. Place your right ankle on your left knee (figure-4 shape). <strong>Gently hinge forward</strong> from your hips keeping your back flat until you feel a stretch in your right glute. Hold, switch sides.',
+        breath: 'Inhale 4s · Exhale 6s and fold a tiny bit deeper each time',
+        sides: true
+      },
+      {
+        name: 'Standing Forward Fold',
+        target: 'Hamstrings · Calves · Lower Back',
+        duration: 45,
+        how: 'Stand with feet hip-width. Hinge forward and let your upper body hang completely — <strong>no tension</strong>, just gravity. Bend your knees slightly if needed. Let your head and neck hang loose. You can hold opposite elbows and sway gently.',
+        breath: 'Inhale 4s · Exhale 6s — your body hangs heavier on each exhale',
+        sides: false
+      },
+      {
+        name: 'Butterfly Stretch',
+        target: 'Inner Thigh · Groin · Hip Flexors',
+        duration: 45,
+        how: 'Sit on the floor, soles of your feet together, knees dropping out to the sides. <strong>Hold your feet and hinge forward</strong> from your hips (not your lower back) as far as is comfortable. Elbows can gently press your knees toward the floor — no forcing.',
+        breath: 'Inhale 4s to lengthen · Exhale 6s and allow the inner thighs to soften',
+        sides: false
+      },
+      {
+        name: 'Neck Rolls',
+        target: 'Neck · Upper Shoulder · Cervical Spine',
+        duration: 40,
+        how: 'Sit upright. Drop your chin to your chest, then <strong>very slowly</strong> roll your right ear toward your right shoulder, then tilt your head back gently (don\'t crunch the neck), then roll to the left, then chin back to chest. Go extremely slowly — one full circle takes 15–20 seconds. Do 2–3 full circles.',
+        breath: 'Breathe naturally and slowly throughout — no counting',
+        sides: false
+      },
+      {
+        name: 'Legs-Up-the-Wall',
+        target: 'Hamstrings · Lower Back · Nervous System Reset',
+        duration: 60,
+        how: 'Sit sideways next to a wall, then swing your legs up so your heels rest on the wall and your back is flat on the floor. <strong>Scoot your hips as close to the wall as is comfortable.</strong> Arms at your sides, palms up. Close your eyes. This pose is clinically known to activate the parasympathetic nervous system.',
+        breath: 'Slow, natural breathing. Focus on the weight of your legs. Stay here as long as you want.',
+        sides: false
+      },
+      {
+        name: 'Savasana',
+        target: 'Full Body · Nervous System',
+        duration: 60,
+        how: 'Lie flat on your back, arms slightly away from your body, palms facing up, legs slightly apart. <strong>Let every part of your body fully relax</strong> — consciously release your jaw, your shoulders, your hands, your feet. This is your transition to sleep. Stay as long as you want.',
+        breath: 'No counting. Breathe naturally and let your mind be still.',
+        sides: false
+      }
+    ]
+  },
+  {
+    id: 'pull',
+    label: 'Pull Day',
+    emoji: '🧲',
+    subtitle: 'Back · Biceps · Rear Shoulders',
+    tip: 'Rowing and pulling movements create deep tension in the mid-back, biceps, and rear shoulders. Tonight\'s routine opens up the front and back of your upper body and decompresses your spine after a session heavy on back loading.',
+    stretches: [
+      {
+        name: 'Doorway Lat Stretch',
+        target: 'Lats · Teres Major · Side Body',
+        duration: 45,
+        how: 'Stand sideways to a doorframe. Reach your right arm up and grab the frame at head height. <strong>Shift your hips away from the frame</strong> and let your side body stretch from hip to armpit. You should feel a long, satisfying lat stretch. Hold, switch sides.',
+        breath: 'Inhale 4s and feel your ribcage expand · Exhale 6s and feel your lat lengthen',
+        sides: true
+      },
+      {
+        name: 'Seated Thoracic Rotation',
+        target: 'Mid-Back · Thoracic Spine · Obliques',
+        duration: 40,
+        how: 'Sit cross-legged or in a chair. Place your right hand on your left knee and your left hand behind you. <strong>Gently twist to the left</strong>, looking over your left shoulder. Keep your spine tall — don\'t collapse. Hold, switch sides.',
+        breath: 'Inhale 4s to lengthen your spine · Exhale 6s to rotate a tiny bit further',
+        sides: true
+      },
+      {
+        name: 'Bicep and Chest Opener',
+        target: 'Biceps · Anterior Shoulder · Chest',
+        duration: 40,
+        how: 'Sit or stand. Interlace your fingers behind your back, palms facing inward. <strong>Gently straighten your arms and lift them away from your back</strong> while keeping your chest up. You\'ll feel this across your biceps, front shoulders, and chest — all the areas that get tight from pulling work.',
+        breath: 'Inhale 4s and lift your chest · Exhale 6s and lift your hands a fraction higher',
+        sides: false
+      },
+      {
+        name: 'Thread-the-Needle',
+        target: 'Upper Back · Rear Shoulder · Rotator Cuff',
+        duration: 45,
+        how: 'On all fours, slide your right arm along the floor under your left arm until your right shoulder and cheek rest on the floor. <strong>Let your body rotate into the stretch.</strong> Your left hand can push into the floor for a deeper rotation. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — let your upper back unwind',
+        sides: true
+      },
+      {
+        name: 'Standing Bicep Wall Stretch',
+        target: 'Biceps · Forearm · Anterior Shoulder',
+        duration: 35,
+        how: 'Stand sideways to a wall, arm extended behind you at shoulder height with your palm flat against the wall, thumb pointing up. <strong>Gently rotate your body away from the wall</strong> until you feel the stretch running along your bicep and inner forearm. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — on each exhale let your bicep soften',
+        sides: true
+      },
+      {
+        name: 'Cat-Cow',
+        target: 'Thoracic Spine · Lower Back · Core',
+        duration: 45,
+        how: 'On all fours, wrists under shoulders, knees under hips. <strong>Inhale</strong> and let your belly drop toward the floor, chest lifting (cow). <strong>Exhale</strong> and round your spine toward the ceiling, chin tucking (cat). Move very slowly and with full control — one full cycle per breath.',
+        breath: 'Inhale during the cow phase · Exhale during the cat phase. Let the breath drive the movement.',
+        sides: false
+      },
+      {
+        name: 'Supine Spinal Twist',
+        target: 'Lower Back · Outer Hip · Lats',
+        duration: 40,
+        how: 'Lie on your back. Draw your right knee to your chest and guide it across your body to the left, both arms out to the sides. <strong>Keep both shoulders flat.</strong> Look to the right. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — feel your back unwind with each breath out',
+        sides: true
+      },
+      {
+        name: 'Child\'s Pose with Lat Reach',
+        target: 'Lats · Lower Back · Hips',
+        duration: 60,
+        how: 'Kneel and sit your hips back toward your heels. Walk both hands to the right as far as possible and let your left lat pull into a long stretch. Hold 30s, then walk hands to the left for another 30s. <strong>Your final pose — let everything go.</strong>',
+        breath: 'Slow natural breathing. Let your exhales get longer and longer.',
+        sides: false
+      }
+    ]
+  },
+  {
+    id: 'fullbody',
+    label: 'Full Body',
+    emoji: '🔥',
+    subtitle: 'Total Body · Circuit Day',
+    tip: 'Circuit days are metabolically intense and load almost every muscle. Tonight hits every major area — legs, back, chest, shoulders, and core — in a calm, sequential order designed to bring your whole system down from the effort of the day.',
+    stretches: [
+      {
+        name: 'Lying Glute Figure-Four',
+        target: 'Glutes · Hip Rotators',
+        duration: 50,
+        how: 'Lie on your back, knees bent. Cross your right ankle over your left knee. <strong>Pull your left thigh toward your chest</strong> until you feel a deep stretch in your right glute. Hold, switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — let your glute soften and sink',
+        sides: true
+      },
+      {
+        name: 'Kneeling Hip Flexor Stretch',
+        target: 'Hip Flexors · Psoas · Quad',
+        duration: 45,
+        how: 'Kneel on your right knee, left foot in front. <strong>Shift your hips forward gently</strong> until you feel a stretch at the front of your right hip. Keep your torso upright and pelvis slightly tucked. Hold, switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — tuck your pelvis a tiny bit more on each exhale',
+        sides: true
+      },
+      {
+        name: 'Doorway Chest Opener',
+        target: 'Chest · Anterior Shoulder',
+        duration: 40,
+        how: 'Stand in a doorway, forearms on the frame, elbows at 90°. Step one foot through and shift your weight forward. <strong>Let your chest open naturally.</strong> Keep your chin tucked.',
+        breath: 'Inhale 4s and feel your chest expand · Exhale 6s and lean slightly more forward',
+        sides: false
+      },
+      {
+        name: 'Doorway Lat Stretch',
+        target: 'Lats · Side Body',
+        duration: 40,
+        how: 'Stand sideways to a doorframe, reach your right arm up and grab the frame. <strong>Shift your hips away</strong> until you feel your side body stretching from hip to armpit. Hold, switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — feel the lat lengthen',
+        sides: true
+      },
+      {
+        name: 'Supine Hamstring Stretch',
+        target: 'Hamstrings · Lower Back',
+        duration: 45,
+        how: 'Lie on your back. Lift one leg, hold behind your thigh or calf, draw it toward your face with your knee as straight as comfortable. <strong>Lower back stays flat.</strong> Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — feel the hamstring release a little more',
+        sides: true
+      },
+      {
+        name: 'Thread-the-Needle',
+        target: 'Upper Back · Rear Shoulder',
+        duration: 40,
+        how: 'On all fours, slide your right arm under your left until your shoulder and cheek rest on the floor. <strong>Let your body rotate into the stretch.</strong> Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — upper back unwinding',
+        sides: true
+      },
+      {
+        name: 'Supine Spinal Twist',
+        target: 'Lower Back · Spine · Outer Hip',
+        duration: 40,
+        how: 'Lie on your back, draw your right knee across your body to the left. <strong>Both shoulders stay flat.</strong> Look right. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — spine decompressing with each exhale',
+        sides: true
+      },
+      {
+        name: 'Child\'s Pose',
+        target: 'Full Back · Hips · Shoulders',
+        duration: 60,
+        how: 'Kneel and sit back toward your heels, arms extended forward, forehead on the floor. <strong>Let every muscle in your body fully release.</strong> You\'ve earned this.',
+        breath: 'No counting. Natural breath. Let your exhales get progressively longer.',
+        sides: false
+      }
+    ]
+  },
+  {
+    id: 'conditioning',
+    label: 'Conditioning',
+    emoji: '🚴',
+    subtitle: 'Core · Cardio · Lower Body',
+    tip: 'Cardio and core work compresses the spine, tightens the hip flexors from repeated movement, and fatigues your respiratory muscles. Tonight focuses on decompression, hip-flexor release, and diaphragmatic breathing to bring your heart rate and cortisol fully down before sleep.',
+    stretches: [
+      {
+        name: 'Diaphragmatic Breathing',
+        target: 'Diaphragm · Respiratory Muscles · Nervous System',
+        duration: 60,
+        how: 'Lie on your back, knees bent. Place one hand on your chest and one on your belly. <strong>Breathe so only the belly-hand rises</strong> — your chest stays relatively still. This is box breathing to reset your nervous system after cardio. Stay here for the full minute before moving on.',
+        breath: 'Inhale 4s into your belly · Hold 4s · Exhale 4s · Hold 4s · Repeat',
+        sides: false
+      },
+      {
+        name: 'Kneeling Hip Flexor Stretch',
+        target: 'Hip Flexors · Psoas',
+        duration: 50,
+        how: 'Kneel on your right knee, left foot forward. <strong>Gently shift your hips forward</strong> until you feel a stretch at the front of your right hip. Extremely important after running, biking, or rowing — these activities shorten the psoas significantly. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — tuck pelvis slightly on each exhale',
+        sides: true
+      },
+      {
+        name: 'Seated Forward Fold',
+        target: 'Hamstrings · Lower Back · Calves',
+        duration: 45,
+        how: 'Sit on the floor, legs straight. Hinge forward from your hips and reach for your feet. <strong>Relax your neck completely.</strong> Don\'t bounce — just gravity and breathing.',
+        breath: 'Inhale 4s to lengthen your spine · Exhale 6s and fold 2–3mm deeper',
+        sides: false
+      },
+      {
+        name: 'Core Release — Prone Extension',
+        target: 'Abdominals · Hip Flexors · Core',
+        duration: 40,
+        how: 'Lie face down. Place your hands under your shoulders like a push-up position. <strong>Gently press your upper body up</strong> while your hips stay on the floor — think cobra pose. Go only as far as comfortable. This counteracts the repeated spinal flexion from crunches and sit-ups.',
+        breath: 'Inhale 4s as you press up · Exhale 6s and hold the top position gently',
+        sides: false
+      },
+      {
+        name: 'Lying Glute Figure-Four',
+        target: 'Glutes · Hip Rotators',
+        duration: 45,
+        how: 'Lie on your back, cross one ankle over the opposite knee, pull the thigh toward your chest. <strong>Deep glute stretch</strong> — often tighter than expected after conditioning work. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — glute softening on each exhale',
+        sides: true
+      },
+      {
+        name: 'Supine Spinal Twist',
+        target: 'Lower Back · Spine',
+        duration: 40,
+        how: 'Lie on your back, draw your right knee across to the left, arms out. <strong>Both shoulders stay flat.</strong> Look right. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — let your back decompress',
+        sides: true
+      },
+      {
+        name: 'Legs-Up-the-Wall',
+        target: 'Hamstrings · Lower Back · Venous Return',
+        duration: 60,
+        how: 'Scoot up to a wall and extend your legs straight up it, back flat on the floor. <strong>Particularly effective after cardio</strong> as it helps clear lactic acid from the legs via gravity-assisted venous return. Close your eyes.',
+        breath: 'Natural, slow breathing. Focus only on the weight of your legs against the wall.',
+        sides: false
+      },
+      {
+        name: 'Child\'s Pose',
+        target: 'Full Back · Hips',
+        duration: 60,
+        how: 'Kneel, sit back toward your heels, arms forward, forehead down. <strong>Complete rest.</strong> Your breathing should be slow and easy by now — this is your transition to sleep.',
+        breath: 'No counting. Just breathe and let go.',
+        sides: false
+      }
+    ]
+  },
+  {
+    id: 'rest',
+    label: 'Rest Day',
+    emoji: '😴',
+    subtitle: 'Full Body · Gentle Wind-Down',
+    tip: 'Even on rest days, gentle stretching before bed helps regulate your sleep cycle and reduces any residual stiffness from earlier in the week. Tonight\'s routine is the most relaxing of the week — focused entirely on calming your nervous system.',
+    stretches: [
+      {
+        name: 'Legs-Up-the-Wall',
+        target: 'Hamstrings · Lower Back · Nervous System',
+        duration: 60,
+        how: 'Scoot up to a wall, legs straight up, back flat on the floor. <strong>Palms facing up, eyes closed.</strong> This position alone is one of the most researched for activating the parasympathetic nervous system.',
+        breath: 'Natural slow breathing. Eyes closed. Let the day go.',
+        sides: false
+      },
+      {
+        name: 'Butterfly Stretch',
+        target: 'Inner Thigh · Groin · Hips',
+        duration: 45,
+        how: 'Sit with the soles of your feet together, knees dropping out. Gently hinge forward. <strong>Elbows can rest on your knees</strong> for light additional pressure.',
+        breath: 'Inhale 4s · Exhale 6s — inner thighs softening',
+        sides: false
+      },
+      {
+        name: 'Supine Spinal Twist',
+        target: 'Spine · Lower Back · Hips',
+        duration: 40,
+        how: 'Lie on your back, guide your right knee across your body, arms out. <strong>Both shoulders flat.</strong> Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — feel your spine decompress',
+        sides: true
+      },
+      {
+        name: 'Neck Side Stretch',
+        target: 'Neck · Upper Trap',
+        duration: 35,
+        how: 'Sitting upright, drop your right ear toward your right shoulder — <strong>no forcing</strong>, just gravity. Light hand on top of your head if you like. Switch sides.',
+        breath: 'Inhale 4s · Exhale 6s — neck releasing',
+        sides: true
+      },
+      {
+        name: 'Child\'s Pose',
+        target: 'Full Back · Hips · Shoulders',
+        duration: 60,
+        how: 'Kneel, sit back, forehead down, arms forward. <strong>Complete rest.</strong> Stay as long as you want.',
+        breath: 'Slow, natural breathing. No goals. Just rest.',
+        sides: false
+      },
+      {
+        name: 'Savasana',
+        target: 'Full Body · Nervous System',
+        duration: 90,
+        how: 'Lie flat, arms slightly away from body, palms up. <strong>Consciously relax every part of your body</strong> from your toes up to your face — jaw, eyes, forehead. Let thoughts pass without engaging them. This is your transition to sleep.',
+        breath: 'Natural breath only. Let it slow on its own. There is nothing else to do.',
+        sides: false
+      }
+    ]
+  }
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────
+const SK = 'stretch_v2';
+let ST = (() => { try { const r=localStorage.getItem(SK); if(r) return JSON.parse(r); } catch{} return { day:'lower', done:{}, expanded:{}, timers:{} }; })();
+const save = () => { try { localStorage.setItem(SK,JSON.stringify(ST)); } catch{} };
+
+// active timers: { stretchName: { interval, remaining, total, running } }
+const activeTimers = {};
+
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+function getDayDef() { return DAYS.find(d=>d.id===ST.day) || DAYS[0]; }
+function getStretchKey(name) { return ST.day+'__'+name; }
+
+function isDayDone(dayId) {
+  const def = DAYS.find(d=>d.id===dayId);
+  if (!def) return false;
+  return def.stretches.every(s => ST.done[dayId+'__'+s.name]);
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────
+function render() {
+  renderPills();
+  renderMain();
+}
+
+function renderPills() {
+  const el = document.getElementById('day-pills');
+  el.innerHTML = '';
+  DAYS.forEach(d => {
+    const p = document.createElement('div');
+    p.className = 'day-pill' + (d.id===ST.day?' active':'') + (isDayDone(d.id)&&d.id!==ST.day?' done':'');
+    p.textContent = d.emoji + ' ' + d.label;
+    p.onclick = () => { ST.day = d.id; save(); render(); };
+    el.appendChild(p);
+  });
+}
+
+function renderMain() {
+  const def = getDayDef();
+  const el = document.getElementById('main');
+  const bar = document.getElementById('bottom-bar');
+  const total = def.stretches.length;
+  const done = def.stretches.filter(s=>ST.done[getStretchKey(s.name)]).length;
+  const allDone = done === total;
+
+  // find current stretch index
+  let currentIdx = def.stretches.findIndex(s=>!ST.done[getStretchKey(s.name)]);
+  if (currentIdx === -1) currentIdx = total - 1;
+
+  if (allDone) {
+    el.innerHTML = '';
+    const cs = document.createElement('div');
+    cs.className = 'complete-screen show';
+    cs.innerHTML = `
+      <div class="complete-moon">🌙</div>
+      <div class="complete-title">Rest Well</div>
+      <div class="complete-sub">You completed tonight's stretching routine. Your muscles are ready to recover, your nervous system is winding down.</div>
+      <div class="complete-tip"><strong>Before you sleep:</strong> Keep your room cool (65–68°F is optimal), avoid your phone screen for the next 10 minutes, and let your body do the recovery work you set it up for tonight.</div>
+      <button class="reset-btn" onclick="resetDay()">↺ Redo tonight's routine</button>
+    `;
+    el.appendChild(cs);
+    bar.style.display = 'none';
+    return;
+  }
+
+  bar.style.display = 'flex';
+  document.getElementById('btn-prev').onclick = () => {
+    if (currentIdx > 0) {
+      const prevName = def.stretches[currentIdx-1].name;
+      ST.expanded = {};
+      ST.expanded[getStretchKey(prevName)] = true;
+      save(); render();
+    }
+  };
+  document.getElementById('btn-next').onclick = () => {
+    const cur = def.stretches[currentIdx];
+    ST.done[getStretchKey(cur.name)] = true;
+    ST.expanded = {};
+    const nextIdx = currentIdx + 1;
+    if (nextIdx < total) {
+      ST.expanded[getStretchKey(def.stretches[nextIdx].name)] = true;
+    }
+    save(); render();
+    if (nextIdx < total) showToast('Good — ' + (total - nextIdx) + ' stretch' + (total-nextIdx===1?'':'es') + ' to go');
+  };
+
+  // auto-expand current stretch if nothing expanded
+  const anyExpanded = Object.values(ST.expanded).some(Boolean);
+  if (!anyExpanded) {
+    ST.expanded[getStretchKey(def.stretches[currentIdx].name)] = true;
+  }
+
+  el.innerHTML = `
+    <div class="intro-card">
+      <div class="intro-row">
+        <div class="intro-icon">${def.emoji}</div>
+        <div>
+          <div class="intro-title">${def.label} Recovery</div>
+          <div class="intro-focus">${def.subtitle}</div>
+        </div>
+      </div>
+      <div class="intro-tip">${def.tip}</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:${(done/total)*100}%"></div></div>
+      <div class="prog-label">${done}/${total} complete</div>
+    </div>
+  `;
+
+  const list = document.createElement('div');
+  list.className = 'stretch-list';
+
+  def.stretches.forEach((s, i) => {
+    const key = getStretchKey(s.name);
+    const isDone = !!ST.done[key];
+    const isExpanded = !!ST.expanded[key];
+    const isCurrent = i === currentIdx;
+    const mins = Math.floor(s.duration/60);
+    const secs = s.duration%60;
+    const timeStr = mins>0 ? `${mins}m ${secs>0?secs+'s':''}` : `${secs}s`;
+    const sidesStr = s.sides ? ' each side' : '';
+
+    const card = document.createElement('div');
+    card.className = 'stretch-card' +
+      (isExpanded?' expanded':'') +
+      (isDone?' done-card':'') +
+      (isCurrent&&!isDone?' active-card':'');
+
+    card.innerHTML = `
+      <div class="stretch-top" onclick="toggleExpand('${key}')">
+        <div class="stretch-num"><span>${i+1}</span></div>
+        <div class="stretch-info">
+          <div class="stretch-name">${s.name}</div>
+          <div class="stretch-meta">${timeStr}${sidesStr}</div>
+          <div class="stretch-target">${s.target}</div>
+        </div>
+        <div class="stretch-chevron">▾</div>
+      </div>
+      <div class="stretch-panel">
+        <div class="stretch-how">${s.how}</div>
+        <div class="breath-guide">
+          🫁 <strong>Breathing:</strong> ${s.breath.replace('·','<span>·</span>').replace(/·/g,'<span>·</span>')}
+        </div>
+        ${renderTimerHTML(key, s, isDone)}
+        ${!isDone ? `<button class="mark-done-btn" onclick="markDone('${key}',${i},${def.stretches.length})">Mark complete without timer</button>` : ''}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  el.appendChild(list);
+
+  // restore live timers
+  Object.keys(activeTimers).forEach(key => {
+    const ts = activeTimers[key];
+    if (ts && ts.running) {
+      const disp = document.getElementById('td_'+key);
+      const ring = document.getElementById('tr_'+key);
+      const btn = document.getElementById('tb_'+key);
+      const ba = document.getElementById('ba_'+key);
+      if (disp) updateTimerDisplay(key, disp, ring, btn, ba);
+    }
+  });
+}
+
+function renderTimerHTML(key, s, isDone) {
+  if (isDone) {
+    return `<div class="timer-wrap"><div class="timer-btn done-btn">✓ Done</div></div>`;
+  }
+  const ts = activeTimers[key];
+  const remaining = ts ? ts.remaining : s.duration;
+  const mins = Math.floor(remaining/60);
+  const secs = remaining%60;
+  const timeStr = (mins>0?mins+'m ':'')+secs+'s';
+  const isRunning = ts && ts.running;
+  const r=34, circ=2*Math.PI*r;
+  const pct = 1 - (remaining/s.duration);
+
+  return `
+    <div class="breath-anim">
+      <div class="breath-circle ${isRunning?'inhale':''}" id="ba_${key}">BREATHE</div>
+      <div class="breath-phase-label" id="bpl_${key}">${isRunning?'inhale':''}</div>
+    </div>
+    <div class="timer-ring-wrap">
+      <svg class="timer-ring-svg" width="76" height="76">
+        <circle class="timer-ring-bg" cx="38" cy="38" r="${r}"/>
+        <circle class="timer-ring-fg" id="tr_${key}" cx="38" cy="38" r="${r}"
+          stroke-dasharray="${circ}" stroke-dashoffset="${circ-(pct*circ)}"/>
+      </svg>
+    </div>
+    <div class="timer-ring-label" id="trl_${key}">hold position</div>
+    <div class="timer-wrap">
+      <button class="timer-btn ${isRunning?'running':''}" id="tb_${key}"
+        onclick="toggleTimer('${key}',${s.duration})">${isRunning?'⏸ Pause':'▶ Start Timer'}</button>
+      <div class="timer-display ${isRunning?'running':''}" id="td_${key}">${timeStr}</div>
+    </div>
+  `;
+}
+
+function toggleExpand(key) {
+  ST.expanded[key] = !ST.expanded[key];
+  save(); render();
+}
+
+function toggleTimer(key, total) {
+  if (!activeTimers[key]) {
+    activeTimers[key] = { remaining: total, total, running: false, breathPhase:'inhale', breathCount:0 };
+  }
+  const ts = activeTimers[key];
+  if (ts.running) {
+    clearInterval(ts.interval);
+    ts.running = false;
+  } else {
+    ts.running = true;
+    ts.interval = setInterval(() => {
+      ts.remaining--;
+      ts.breathCount++;
+      // breath cycle: 4s inhale, 2s hold, 6s exhale = 12s cycle
+      const breathPos = ts.breathCount % 12;
+      if (breathPos < 4) ts.breathPhase = 'inhale';
+      else if (breathPos < 6) ts.breathPhase = 'hold';
+      else ts.breathPhase = 'exhale';
+
+      const disp = document.getElementById('td_'+key);
+      const ring = document.getElementById('tr_'+key);
+      const btn = document.getElementById('tb_'+key);
+      const ba = document.getElementById('ba_'+key);
+      const bpl = document.getElementById('bpl_'+key);
+      const trl = document.getElementById('trl_'+key);
+
+      if (disp) updateTimerDisplay(key, disp, ring, btn, ba, bpl, trl);
+
+      if (ts.remaining <= 0) {
+        clearInterval(ts.interval);
+        ts.running = false;
+        ts.remaining = 0;
+        // auto-mark done
+        const def = getDayDef();
+        const stretch = def.stretches.find(s => getDayDef().id+'__'+s.name === key);
+        if (stretch) {
+          ST.done[key] = true;
+          delete activeTimers[key];
+          ST.expanded = {};
+          const idx = def.stretches.findIndex(s=>getDayDef().id+'__'+s.name===key);
+          if (idx+1 < def.stretches.length) {
+            ST.expanded[getStretchKey(def.stretches[idx+1].name)] = true;
+          }
+          save(); render();
+          showToast('✓ Stretch complete!');
+        }
+      }
+    }, 1000);
+  }
+  // update button immediately
+  const btn = document.getElementById('tb_'+key);
+  const disp = document.getElementById('td_'+key);
+  if (btn) btn.textContent = ts.running ? '⏸ Pause' : '▶ Start Timer';
+  if (btn) btn.className = 'timer-btn' + (ts.running?' running':'');
+}
+
+function updateTimerDisplay(key, disp, ring, btn, ba, bpl, trl) {
+  const ts = activeTimers[key];
+  if (!ts) return;
+  const m = Math.floor(ts.remaining/60);
+  const s = ts.remaining%60;
+  if (disp) { disp.textContent = (m>0?m+'m ':'')+s+'s'; disp.className='timer-display'+(ts.running?' running':''); }
+  if (ring) {
+    const r=34, circ=2*Math.PI*r;
+    const pct = 1-(ts.remaining/ts.total);
+    ring.style.strokeDashoffset = circ-(pct*circ);
+  }
+  if (btn) { btn.textContent = ts.running?'⏸ Pause':'▶ Start Timer'; btn.className='timer-btn'+(ts.running?' running':''); }
+  if (ba) {
+    const phase = ts.breathPhase;
+    ba.className = 'breath-circle ' + (phase==='exhale'?'exhale':'inhale');
+    ba.textContent = phase==='hold' ? 'HOLD' : phase==='exhale' ? 'EXHALE' : 'INHALE';
+  }
+  if (bpl) bpl.textContent = ts.breathPhase || '';
+  if (trl) trl.textContent = ts.remaining > 5 ? 'hold position' : 'almost done...';
+}
+
+function markDone(key, idx, total) {
+  ST.done[key] = true;
+  delete activeTimers[key];
+  ST.expanded = {};
+  const def = getDayDef();
+  if (idx+1 < def.stretches.length) {
+    ST.expanded[getStretchKey(def.stretches[idx+1].name)] = true;
+  }
+  save(); render();
+  const left = total - (idx+1);
+  if (left > 0) showToast(left + ' stretch' + (left===1?'':'es') + ' remaining');
+}
+
+function resetDay() {
+  const def = getDayDef();
+  def.stretches.forEach(s => { delete ST.done[getStretchKey(s.name)]; });
+  ST.expanded = {};
+  Object.keys(activeTimers).forEach(k => {
+    clearInterval(activeTimers[k].interval);
+    delete activeTimers[k];
+  });
+  save(); render();
+}
+
+render();
+</script>
+</body>
+</html>
